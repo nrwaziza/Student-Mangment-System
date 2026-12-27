@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginView" class="login-page">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">✦</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage student records</p>
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" required placeholder="Enter username">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+      <p id="loginError" class="error" aria-live="polite"></p>
+      <button class="primary full" type="submit">Log in</button>
+      <p class="hint">Demo login: <b>admin</b> / <b>admin123</b></p>
+    </form>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">✦</div>
+        <div><b>EduTrack</b><span>STUDENT MANAGEMENT</span></div>
+      </div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="students">♙ <span>Students Directory</span></button>
+      </nav>
+      <div class="side-bottom">
+        <button id="themeBtn" class="nav-link">☾ <span>Switch theme</span></button>
+        <button id="logoutBtn" class="nav-link">↪ <span>Log out</span></button>
+        <small>Software Engineering Project</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p><h1 id="pageTitle">Dashboard Overview</h1></div>
+        <button class="primary" id="headerAddBtn">＋ Add Student</button>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <p class="muted intro">Manage student records in one simple place.</p>
+        <div class="stats">
+          <article class="stat-card"><span>Total Students</span><strong id="totalStudents">0</strong><small>Stored student records</small></article>
+          <article class="stat-card"><span>Departments</span><strong id="totalDepartments">0</strong><small>Unique departments</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Students by Department</h2><p class="muted">Overview of student records</p></div><button class="text-btn" id="viewAllBtn">View all →</button></div>
+          <div id="departmentSummary" class="department-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>Recently Added Students</h2><p class="muted">The latest records in the system</p></div></div>
+          <div id="recentStudents" class="recent-list"></div>
+        </div>
+      </section>
+
+      <section id="studentsPage" class="page hidden">
+        <div class="toolbar">
+          <input id="searchInput" placeholder="Search by ID, name, email or department...">
+          <button class="secondary" id="exportBtn">↓ Export CSV</button>
+        </div>
+        <div class="panel table-panel">
+          <div class="panel-head"><div><h2>Students Directory</h2><p class="muted">Add, view, update and delete student records.</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyMessage" class="empty hidden">No student records found. Add your first student.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="studentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form id="studentForm" class="modal-card">
+      <div class="panel-head"><div><h2 id="modalTitle">Add Student</h2><p class="muted">Enter the student information below.</p></div><button type="button" id="closeModal" class="close-btn" aria-label="Close">×</button></div>
+      <label for="studentId">Student ID</label><input id="studentId" required placeholder="e.g. 1001">
+      <label for="studentName">Full Name</label><input id="studentName" required placeholder="e.g. Ahmed Ali">
+      <label for="studentEmail">Email</label><input id="studentEmail" type="email" required placeholder="name@example.com">
+      <label for="studentDepartment">Department</label><input id="studentDepartment" required placeholder="e.g. Computer Science">
+      <p id="formError" class="error" aria-live="polite"></p>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save Student</button></div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
